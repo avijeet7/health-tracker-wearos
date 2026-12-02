@@ -45,7 +45,7 @@ more than 30 min ago or more than 1000 samples are queued. Otherwise a periodic 
 ## Server URL
 Set at build time (`BuildConfig.SERVER_URL`); the first match wins:
 1. `./gradlew installDebug -PserverUrl=https://<host>`
-2. `serverUrl=...` in `local.properties` (not checked in), e.g. `serverUrl=http://192.168.1.66:8080`
+2. `serverUrl=...` in `local.properties` (not checked in), e.g. `serverUrl=https://<your-host>`
 3. Default `http://10.0.2.2:8080` (the host Mac as seen from the emulator)
 
 ## Run on the emulator
