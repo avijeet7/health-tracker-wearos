@@ -3,7 +3,17 @@ package com.avijeet.healthtracker.ui
 import android.net.Uri
 import android.os.Build
 import android.util.Log
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.wear.compose.material.Icon
+import androidx.wear.compose.material.Scaffold
+import androidx.wear.compose.material.TimeText
+import com.avijeet.healthtracker.R
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -95,25 +105,43 @@ fun PairScreen() {
         }
     }
 
-    Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text("Pair this watch", fontSize = 14.sp, textAlign = TextAlign.Center)
-        Text(
-            text = code?.chunked(3)?.joinToString(" ") ?: "--- ---",
-            fontSize = 34.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colors.primary,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            text = "Enter at ${displayHost(BuildConfig.SERVER_URL)}/devices",
-            fontSize = 12.sp,
-            textAlign = TextAlign.Center,
-        )
-        Text(status, fontSize = 11.sp, textAlign = TextAlign.Center, color = MaterialTheme.colors.secondary)
+    Scaffold(timeText = { TimeText() }) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_heart),
+                contentDescription = null,
+                tint = MaterialTheme.colors.primary,
+                modifier = Modifier.size(22.dp),
+            )
+            Text("Pair this watch", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colors.surface)
+                    .padding(horizontal = 14.dp, vertical = 4.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = code?.chunked(3)?.joinToString(" ") ?: "--- ---",
+                    fontSize = 32.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 2.sp,
+                    color = MaterialTheme.colors.primary,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            Text(
+                text = "Enter on ${displayHost(BuildConfig.SERVER_URL)}/devices",
+                fontSize = 11.sp,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colors.onSurfaceVariant,
+            )
+            Text(status, fontSize = 11.sp, textAlign = TextAlign.Center, color = MaterialTheme.colors.secondary)
+        }
     }
 }
 
