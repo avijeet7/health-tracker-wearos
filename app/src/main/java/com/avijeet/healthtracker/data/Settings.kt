@@ -20,7 +20,7 @@ data class SettingsState(
     val lastUploadCount: Int = 0,
     val lastError: String? = null,
     val deviceId: String = "",
-    /** Bearer token from pairing; empty when the watch isn't paired. */
+    /** Bearer token from pairing (stored encrypted, see [TokenCipher]); empty when not paired. */
     val token: String = "",
 )
 
@@ -42,11 +42,18 @@ class Settings(context: Context) {
         return id
     }
 
-    suspend fun token(): String = current().token
+    suspend fun token(): String {
+        val stored = store.data.first()[TOKEN].orEmpty()
+        // Tokens saved by older versions are plaintext: encrypt them in place.
+        if (stored.isNotEmpty() && !TokenCipher.isEncrypted(stored)) {
+            store.edit { it[TOKEN] = TokenCipher.encrypt(stored) }
+        }
+        return TokenCipher.decrypt(stored)
+    }
 
     suspend fun saveToken(token: String) {
         store.edit {
-            it[TOKEN] = token
+            it[TOKEN] = TokenCipher.encrypt(token)
             it.remove(LAST_ERROR)
         }
     }
@@ -73,7 +80,7 @@ class Settings(context: Context) {
         lastUploadCount = this[LAST_COUNT] ?: 0,
         lastError = this[LAST_ERROR],
         deviceId = this[DEVICE_ID].orEmpty(),
-        token = this[TOKEN].orEmpty(),
+        token = TokenCipher.decrypt(this[TOKEN].orEmpty()),
     )
 
     private companion object {
