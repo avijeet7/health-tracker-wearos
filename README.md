@@ -1,7 +1,7 @@
 # Health Tracker (Wear OS)
 
 A standalone Wear OS app that reads metrics from the watch's own sensors via **Health Services**
-and POSTs them straight to the Go backend (`../health_tracker_be`). No phone app is involved.
+and POSTs them straight to the Go backend (`../health-tracker-api`). No phone app is involved.
 
 ## Pairing
 The watch logs in with a pairing code instead of an API key:
@@ -49,7 +49,7 @@ Set at build time (`BuildConfig.SERVER_URL`); the first match wins:
 3. Default `http://10.0.2.2:8080` (the host Mac as seen from the emulator)
 
 ## Run on the emulator
-1. Start the backend (see `../health_tracker_be`).
+1. Start the backend (see `../health-tracker-api`).
 2. Start a Wear OS 6 (API 36) emulator, then `./gradlew installDebug` (or Run in Android Studio).
 3. Open the app and pair it (enter the code at `<host>/devices`), then **Grant permissions** → **Allow background**.
 4. Feed fake sensor data: in the emulator's **Extended controls (⋯) → Wear Health Services**,
