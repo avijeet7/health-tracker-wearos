@@ -9,7 +9,9 @@ The watch logs in with a pairing code instead of an API key:
    with "Enter at `<host>/devices`".
 2. Sign in on the backend's website, open `/devices` and type the code.
 3. The watch polls `POST /v1/pair/poll` every 5 s. When the code is accepted it saves the device token
-   (DataStore) and switches to the main screen. Expired codes are replaced automatically.
+   (DataStore, encrypted with an AES-256-GCM key held in the Android Keystore; see `TokenCipher.kt`) and
+   switches to the main screen. Expired codes are replaced automatically. Tokens stored in plaintext by
+   older builds are encrypted on first use.
 
 Uploads go to `POST /v1/metrics` with `Authorization: Bearer <token>`. If the server answers 401
 (token revoked), the token is cleared and the pairing screen shows again; queued samples are kept
