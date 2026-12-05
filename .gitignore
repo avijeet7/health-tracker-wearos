@@ -9,3 +9,8 @@
 .externalNativeBuild/
 .cxx/
 .kotlin/
+
+# Signing secrets live outside the repo (G:\Projects\health-tracker\.secrets)
+key.properties
+*.jks
+*.keystore
