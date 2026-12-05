@@ -48,12 +48,31 @@ more than 30 min ago or more than 1000 samples are queued. Otherwise a periodic 
 Set at build time (`BuildConfig.SERVER_URL`); the first match wins:
 1. `./gradlew installDebug -PserverUrl=https://<host>`
 2. `serverUrl=...` in `local.properties` (not checked in), e.g. `serverUrl=https://<your-host>`
-3. Default `http://10.0.2.2:8080` (the host Mac as seen from the emulator)
+3. Default: debug builds `http://10.0.2.2:8080` (this PC as seen from the emulator), release builds
+   production, `https://209-38-126-154.sslip.io`.
+
+Plain HTTP is allowed only in debug builds (`src/debug/res/xml/network_security_config.xml`); release
+builds are HTTPS-only.
+
+## Releasing to Google Play
+The watch app shares the package `com.avijeet.healthtracker`, the Play listing and the upload key with
+the phone app ([health-tracker-app](https://github.com/avijeet7/health-tracker-app), whose
+`store/PLAY_STORE.md` has the listing kit). **Version codes must be unique across both**: the watch
+uses `1-100` (`versionCode` in `app/build.gradle.kts`), the phone `101+`.
+
+1. Bump `versionCode` / `versionName` in `app/build.gradle.kts`.
+2. Build the signed bundle (the upload key stays outside the repo):
+   ```powershell
+   $env:HT_KEY_PROPERTIES = "G:\Projects\health-tracker\.secrets\key.properties"
+   .\gradlew bundleRelease
+   ```
+3. In Play Console, add the Wear OS form factor (Advanced settings, Form factors) and upload
+   `app/build/outputs/bundle/release/app-release.aab` to a Wear OS track.
 
 ## Run on the emulator
 1. Start the backend (see `../health-tracker-api`).
 2. Start a Wear OS 6 (API 36) emulator, then `./gradlew installDebug` (or Run in Android Studio).
-3. Open the app and pair it (enter the code at `<host>/devices`), then **Grant permissions** → **Allow background**.
+3. Open the app and pair it (enter the code on the Devices page of the web or phone app), then **Grant permissions** → **Allow background**.
 4. Feed fake sensor data: in the emulator's **Extended controls (⋯) → Wear Health Services**,
    enable heart rate etc. and pick an activity, or use adb:
    ```bash
